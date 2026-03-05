@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provisioning-engine
+  namespace: platform-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: provisioning-engine
+  template:
+    metadata:
+      labels:
+        app: provisioning-engine
+    spec:
+      containers:
+        - name: provisioning-engine
+          image: ghcr.io/billyronks/provisioning-engine:0.1.0
+          ports:
+            - containerPort: 8090
+          env:
+            - name: PROVIDER_SANDBOX_MODE
+              value: "true"

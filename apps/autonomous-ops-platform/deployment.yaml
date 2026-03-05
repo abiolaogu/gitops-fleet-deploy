@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autonomous-ops-platform
+  namespace: platform-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: autonomous-ops-platform
+  template:
+    metadata:
+      labels:
+        app: autonomous-ops-platform
+    spec:
+      containers:
+        - name: autonomous-ops-platform
+          image: ghcr.io/billyronks/autonomous-ops-platform:0.1.0
+          ports:
+            - containerPort: 8380
+          env:
+            - name: UCP_SANDBOX_MODE
+              value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: autonomous-ops-platform
+  namespace: platform-system
+spec:
+  selector:
+    app: autonomous-ops-platform
+  ports:
+    - port: 8380
+      targetPort: 8380

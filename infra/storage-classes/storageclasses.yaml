@@ -1,0 +1,40 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: couchestor-tier0-nvme
+provisioner: io.openebs.csi-mayastor
+parameters:
+  repl: "3"
+  protocol: "nvmf"
+allowVolumeExpansion: true
+reclaimPolicy: Retain
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: couchestor-tier1-sas
+provisioner: io.openebs.csi-mayastor
+parameters:
+  repl: "2"
+  protocol: "nvmf"
+allowVolumeExpansion: true
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: couchestor-tier2-sata
+provisioner: io.openebs.csi-mayastor
+parameters:
+  repl: "2"
+  protocol: "nvmf"
+allowVolumeExpansion: true
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: couchestor-tier3-hdd
+provisioner: io.openebs.csi-mayastor
+parameters:
+  repl: "1"
+  protocol: "nvmf"
+allowVolumeExpansion: true

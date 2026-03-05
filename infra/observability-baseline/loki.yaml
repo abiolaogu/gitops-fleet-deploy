@@ -1,0 +1,10 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: loki
+  namespace: kube-system
+spec:
+  chart: loki
+  repo: https://grafana.github.io/helm-charts
+  version: 6.24.0
+  targetNamespace: observability

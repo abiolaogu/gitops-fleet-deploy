@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compute-platform
+  namespace: platform-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: compute-platform
+  template:
+    metadata:
+      labels:
+        app: compute-platform
+    spec:
+      containers:
+        - name: compute-platform
+          image: ghcr.io/billyronks/compute-platform:0.1.0
+          ports:
+            - containerPort: 8880
+          env:
+            - name: UCP_SANDBOX_MODE
+              value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compute-platform
+  namespace: platform-system
+spec:
+  selector:
+    app: compute-platform
+  ports:
+    - port: 8880
+      targetPort: 8880

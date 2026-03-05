@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: provider-federation-hub
+  namespace: platform-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: provider-federation-hub
+  template:
+    metadata:
+      labels:
+        app: provider-federation-hub
+    spec:
+      containers:
+        - name: provider-federation-hub
+          image: ghcr.io/billyronks/provider-federation-hub:0.1.0
+          ports:
+            - containerPort: 8280
+          env:
+            - name: UCP_SANDBOX_MODE
+              value: "true"
+            - name: UCP_DEFAULT_MARKUP_PCT
+              value: "15"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: provider-federation-hub
+  namespace: platform-system
+spec:
+  selector:
+    app: provider-federation-hub
+  ports:
+    - port: 8280
+      targetPort: 8280

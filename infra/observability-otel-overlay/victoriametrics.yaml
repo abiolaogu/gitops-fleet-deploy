@@ -1,0 +1,10 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: victoriametrics
+  namespace: kube-system
+spec:
+  chart: victoria-metrics-k8s-stack
+  repo: https://victoriametrics.github.io/helm-charts/
+  version: 0.37.4
+  targetNamespace: observability

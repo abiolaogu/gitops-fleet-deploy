@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: frr-bgp-config
+  namespace: networking
+data:
+  frr.conf: |
+    router bgp 65001
+      bgp router-id 10.0.0.1
+      neighbor 192.0.2.1 remote-as 64501
+      address-family ipv4 unicast
+        network 203.0.113.0/24
+        neighbor 192.0.2.1 activate
+      exit-address-family
+    # Placeholder config only. Validate ASNs/peers before production rollout.

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hyperscaler-service-catalog
+  namespace: platform-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hyperscaler-service-catalog
+  template:
+    metadata:
+      labels:
+        app: hyperscaler-service-catalog
+    spec:
+      containers:
+        - name: hyperscaler-service-catalog
+          image: ghcr.io/billyronks/hyperscaler-service-catalog:0.1.0
+          ports:
+            - containerPort: 8180
+          env:
+            - name: UCP_SANDBOX_MODE
+              value: "true"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hyperscaler-service-catalog
+  namespace: platform-system
+spec:
+  selector:
+    app: hyperscaler-service-catalog
+  ports:
+    - port: 8180
+      targetPort: 8180

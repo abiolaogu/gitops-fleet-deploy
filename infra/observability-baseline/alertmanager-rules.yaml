@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-slos
+  namespace: observability
+spec:
+  groups:
+    - name: platform-alerts
+      rules:
+        - alert: ControlPlaneUnavailable
+          expr: up{job="cloud-control-plane"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: control plane is unavailable

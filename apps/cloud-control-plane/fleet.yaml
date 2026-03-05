@@ -1,0 +1,4 @@
+defaultNamespace: platform-system
+helm:
+  chart: ../../cloud-control-plane/manifests/helm/cloud-control-plane
+  releaseName: cloud-control-plane

@@ -1,0 +1,22 @@
+defaultNamespace: fleet-default
+helm:
+  takeOwnership: true
+targetCustomizations:
+  - name: tier1
+    clusterSelector:
+      matchLabels:
+        nexo.io/tier: tier1
+    kustomize:
+      dir: overlays/tier1
+  - name: tier2
+    clusterSelector:
+      matchLabels:
+        nexo.io/tier: tier2
+    kustomize:
+      dir: overlays/tier2
+  - name: tier3
+    clusterSelector:
+      matchLabels:
+        nexo.io/tier: tier3
+    kustomize:
+      dir: overlays/tier3
