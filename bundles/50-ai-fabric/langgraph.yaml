@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: langgraph-workers
+  namespace: nexocloud-ai
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: langgraph-workers
+  template:
+    metadata:
+      labels:
+        app: langgraph-workers
+    spec:
+      containers:
+        - name: langgraph-workers
+          image: langchain/langgraph-api:0.0.34
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: LANGGRAPH_MODE
+              value: worker
+            - name: UCP_NATS_URL
+              value: nats://nats.nexocloud-stream.svc.cluster.local:4222

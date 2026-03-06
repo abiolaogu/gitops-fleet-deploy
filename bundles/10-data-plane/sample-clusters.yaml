@@ -1,0 +1,51 @@
+apiVersion: yugabyte.com/v1alpha1
+kind: YugabyteDB
+metadata:
+  name: yugabytedb-core
+  namespace: nexocloud-data
+spec:
+  replicationFactor: 3
+  master:
+    replicas: 3
+  tserver:
+    replicas: 3
+---
+apiVersion: pingcap.com/v1alpha1
+kind: TidbCluster
+metadata:
+  name: tidb-core
+  namespace: nexocloud-data
+spec:
+  version: v8.1.0
+  timezone: UTC
+  pd:
+    replicas: 3
+  tikv:
+    replicas: 3
+  tidb:
+    replicas: 2
+---
+apiVersion: scylla.scylladb.com/v1
+kind: ScyllaCluster
+metadata:
+  name: scylladb-core
+  namespace: nexocloud-data
+spec:
+  version: 5.4.0
+  datacenter:
+    name: dc1
+    racks:
+      - name: rack1
+        members: 3
+        storage:
+          capacity: 200Gi
+---
+apiVersion: mongodbcommunity.mongodb.com/v1
+kind: MongoDBCommunity
+metadata:
+  name: mongodb-core
+  namespace: nexocloud-data
+spec:
+  members: 3
+  type: ReplicaSet
+  version: "7.0.12"

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nexocloud-ai
+  labels:
+    nexocloud.io/bundle: 50-ai-fabric
+    pod-security.kubernetes.io/enforce: baseline

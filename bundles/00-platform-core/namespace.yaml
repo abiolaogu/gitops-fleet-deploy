@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nexocloud-system
+  labels:
+    nexocloud.io/bundle: 00-platform-core
+    pod-security.kubernetes.io/enforce: baseline

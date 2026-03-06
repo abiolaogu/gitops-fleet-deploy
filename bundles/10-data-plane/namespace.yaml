@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nexocloud-data
+  labels:
+    nexocloud.io/bundle: 10-data-plane
+    pod-security.kubernetes.io/enforce: baseline

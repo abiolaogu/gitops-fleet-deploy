@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: connector-platform
+  namespace: nexocloud-stream
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: connector-platform
+  template:
+    metadata:
+      labels:
+        app: connector-platform
+    spec:
+      containers:
+        - name: connector-platform
+          image: ghcr.io/ugcp/nexocloud-streaming-connectors:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: UCP_PORT
+              value: "9661"
+            - name: UCP_NATS_URL
+              value: nats://nats.nexocloud-stream.svc.cluster.local:4222
+          ports:
+            - name: http
+              containerPort: 9661
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: connector-platform
+  namespace: nexocloud-stream
+spec:
+  selector:
+    app: connector-platform
+  ports:
+    - name: http
+      port: 9661
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: streaming-console
+  namespace: nexocloud-stream
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: streaming-console
+  template:
+    metadata:
+      labels:
+        app: streaming-console
+    spec:
+      containers:
+        - name: streaming-console
+          image: ghcr.io/ugcp/nexocloud-streaming-console:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: UCP_PORT
+              value: "9662"
+            - name: UCP_NATS_URL
+              value: nats://nats.nexocloud-stream.svc.cluster.local:4222
+          ports:
+            - name: http
+              containerPort: 9662
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: streaming-console
+  namespace: nexocloud-stream
+spec:
+  selector:
+    app: streaming-console
+  ports:
+    - name: http
+      port: 9662
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: schema-governance
+  namespace: nexocloud-stream
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: schema-governance
+  template:
+    metadata:
+      labels:
+        app: schema-governance
+    spec:
+      containers:
+        - name: schema-governance
+          image: ghcr.io/ugcp/nexocloud-streaming-schema:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: UCP_PORT
+              value: "9663"
+            - name: UCP_YUGABYTEDB_DSN
+              value: postgres://yugabyte@yugabytedb-core.nexocloud-data.svc.cluster.local:5433/yugabyte?sslmode=disable
+          ports:
+            - name: http
+              containerPort: 9663
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: schema-governance
+  namespace: nexocloud-stream
+spec:
+  selector:
+    app: schema-governance
+  ports:
+    - name: http
+      port: 9663
+      targetPort: http

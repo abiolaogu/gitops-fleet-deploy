@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: hasura-runtime
+  namespace: nexocloud-system
+type: Opaque
+stringData:
+  HASURA_GRAPHQL_ADMIN_SECRET: "changeme-system-admin"
+  HASURA_GRAPHQL_DATABASE_URL: "postgres://yugabyte@yugabytedb.nexocloud-data.svc.cluster.local:5433/yugabyte?sslmode=disable"
+  HASURA_GRAPHQL_JWT_SECRET: '{"type":"RS256","jwk_url":"https://auth.nexocloud.local/application/o/ugcp/jwks/"}'
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hasura
+  namespace: nexocloud-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hasura
+  template:
+    metadata:
+      labels:
+        app: hasura
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      containers:
+        - name: hasura
+          image: hasura/graphql-engine:v2.44.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          envFrom:
+            - secretRef:
+                name: hasura-runtime
+          env:
+            - name: HASURA_GRAPHQL_ENABLE_CONSOLE
+              value: "false"
+            - name: HASURA_GRAPHQL_DEV_MODE
+              value: "false"
+            - name: HASURA_GRAPHQL_LOG_LEVEL
+              value: "info"
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hasura
+  namespace: nexocloud-system
+spec:
+  selector:
+    app: hasura
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

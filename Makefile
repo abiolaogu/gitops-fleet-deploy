@@ -7,24 +7,36 @@ help:
 	@echo "Targets: lint test build docker-build docker-push dev-up deploy smoke render-tier1 render-tier2 render-tier3"
 
 lint:
-	@if command -v kustomize >/dev/null 2>&1; then \
-		kustomize build overlays/tier1 >/dev/null && \
-		kustomize build overlays/tier2 >/dev/null && \
-		kustomize build overlays/tier3 >/dev/null; \
+	@KUSTOMIZE_CMD=""; \
+	if command -v kustomize >/dev/null 2>&1; then \
+		KUSTOMIZE_CMD="kustomize build --load-restrictor LoadRestrictionsNone"; \
+	elif command -v kubectl >/dev/null 2>&1; then \
+		KUSTOMIZE_CMD="kubectl kustomize --load-restrictor LoadRestrictionsNone"; \
+	fi; \
+	if [ -n "$$KUSTOMIZE_CMD" ]; then \
+		$$KUSTOMIZE_CMD overlays/tier1 >/dev/null && \
+		$$KUSTOMIZE_CMD overlays/tier2 >/dev/null && \
+		$$KUSTOMIZE_CMD overlays/tier3 >/dev/null; \
 	else \
-		echo "kustomize not installed; skipping lint render checks"; \
+		echo "kustomize/kubectl not installed; skipping lint render checks"; \
 	fi
 
 test:
 	bash tests/smoke.sh
 
 build:
-	@if command -v kustomize >/dev/null 2>&1; then \
-		kustomize build overlays/tier1 > /tmp/tier1.yaml && \
-		kustomize build overlays/tier2 > /tmp/tier2.yaml && \
-		kustomize build overlays/tier3 > /tmp/tier3.yaml; \
+	@KUSTOMIZE_CMD=""; \
+	if command -v kustomize >/dev/null 2>&1; then \
+		KUSTOMIZE_CMD="kustomize build --load-restrictor LoadRestrictionsNone"; \
+	elif command -v kubectl >/dev/null 2>&1; then \
+		KUSTOMIZE_CMD="kubectl kustomize --load-restrictor LoadRestrictionsNone"; \
+	fi; \
+	if [ -n "$$KUSTOMIZE_CMD" ]; then \
+		$$KUSTOMIZE_CMD overlays/tier1 > /tmp/tier1.yaml && \
+		$$KUSTOMIZE_CMD overlays/tier2 > /tmp/tier2.yaml && \
+		$$KUSTOMIZE_CMD overlays/tier3 > /tmp/tier3.yaml; \
 	else \
-		echo "kustomize not installed; skipping build render"; \
+		echo "kustomize/kubectl not installed; skipping build render"; \
 	fi
 
 docker-build:
@@ -43,10 +55,19 @@ smoke:
 	bash tests/smoke.sh
 
 render-tier1:
-	@if command -v kustomize >/dev/null 2>&1; then kustomize build overlays/tier1 > /tmp/tier1.yaml; else echo "kustomize not installed"; fi
+	@KUSTOMIZE_CMD=""; \
+	if command -v kustomize >/dev/null 2>&1; then KUSTOMIZE_CMD="kustomize build --load-restrictor LoadRestrictionsNone"; \
+	elif command -v kubectl >/dev/null 2>&1; then KUSTOMIZE_CMD="kubectl kustomize --load-restrictor LoadRestrictionsNone"; fi; \
+	if [ -n "$$KUSTOMIZE_CMD" ]; then $$KUSTOMIZE_CMD overlays/tier1 > /tmp/tier1.yaml; else echo "kustomize/kubectl not installed"; fi
 
 render-tier2:
-	@if command -v kustomize >/dev/null 2>&1; then kustomize build overlays/tier2 > /tmp/tier2.yaml; else echo "kustomize not installed"; fi
+	@KUSTOMIZE_CMD=""; \
+	if command -v kustomize >/dev/null 2>&1; then KUSTOMIZE_CMD="kustomize build --load-restrictor LoadRestrictionsNone"; \
+	elif command -v kubectl >/dev/null 2>&1; then KUSTOMIZE_CMD="kubectl kustomize --load-restrictor LoadRestrictionsNone"; fi; \
+	if [ -n "$$KUSTOMIZE_CMD" ]; then $$KUSTOMIZE_CMD overlays/tier2 > /tmp/tier2.yaml; else echo "kustomize/kubectl not installed"; fi
 
 render-tier3:
-	@if command -v kustomize >/dev/null 2>&1; then kustomize build overlays/tier3 > /tmp/tier3.yaml; else echo "kustomize not installed"; fi
+	@KUSTOMIZE_CMD=""; \
+	if command -v kustomize >/dev/null 2>&1; then KUSTOMIZE_CMD="kustomize build --load-restrictor LoadRestrictionsNone"; \
+	elif command -v kubectl >/dev/null 2>&1; then KUSTOMIZE_CMD="kubectl kustomize --load-restrictor LoadRestrictionsNone"; fi; \
+	if [ -n "$$KUSTOMIZE_CMD" ]; then $$KUSTOMIZE_CMD overlays/tier3 > /tmp/tier3.yaml; else echo "kustomize/kubectl not installed"; fi

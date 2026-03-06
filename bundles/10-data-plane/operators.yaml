@@ -1,0 +1,43 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: yugabyte
+  namespace: kube-system
+spec:
+  chart: yugabyte
+  repo: https://charts.yugabyte.com
+  version: 2.23.1
+  targetNamespace: nexocloud-data
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: tidb-operator
+  namespace: kube-system
+spec:
+  chart: tidb-operator
+  repo: https://charts.pingcap.org
+  version: 1.6.1
+  targetNamespace: nexocloud-data
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: scylla-operator
+  namespace: kube-system
+spec:
+  chart: scylla-operator
+  repo: https://scylla-operator-charts.storage.googleapis.com/stable
+  version: 1.13.0
+  targetNamespace: nexocloud-data
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: mongodb-community-operator
+  namespace: kube-system
+spec:
+  chart: community-operator
+  repo: https://mongodb.github.io/helm-charts
+  version: 0.12.0
+  targetNamespace: nexocloud-data

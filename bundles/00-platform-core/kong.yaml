@@ -1,0 +1,25 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: kong
+  namespace: kube-system
+spec:
+  chart: kong
+  repo: https://charts.konghq.com
+  version: 2.40.0
+  targetNamespace: nexocloud-system
+  valuesContent: |
+    deployment:
+      kong:
+        enabled: true
+        env:
+          database: "off"
+          role: "data_plane"
+        proxy:
+          enabled: true
+    ingressController:
+      enabled: true
+      env:
+        feature_gates: "FillIDs=true"
+    proxy:
+      type: LoadBalancer

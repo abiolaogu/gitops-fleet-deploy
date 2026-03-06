@@ -1,7 +1,14 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../infra/observability-baseline
+  - ../../bundles/00-platform-core
+  - ../../bundles/10-data-plane
+  - ../../bundles/20-streaming
+  - ../../bundles/30-analytics
+  - ../../bundles/40-observability
+  - ../../bundles/50-ai-fabric
+  - ../../infra/cert-manager/helmrelease.yaml
+  - ../../infra/external-secrets/helmrelease.yaml
   - ../../infra/storage-classes/storageclasses.yaml
   - ../../infra/networking/network-policy-baseline.yaml
   - ../../infra/policy/pod-security-baseline.yaml

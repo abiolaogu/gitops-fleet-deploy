@@ -1,0 +1,102 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: nexocloud-ai
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-internal-ai-traffic
+  namespace: nexocloud-ai
+spec:
+  podSelector: {}
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-ai
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-ai
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-platform-namespaces
+  namespace: nexocloud-ai
+spec:
+  podSelector: {}
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-data
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-stream
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-analytics
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-observability
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ugcp-platform
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-system
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-data
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-stream
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-analytics
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: nexocloud-observability
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ugcp-platform
+  policyTypes:
+    - Ingress
+    - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-dns-egress
+  namespace: nexocloud-ai
+spec:
+  podSelector: {}
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53

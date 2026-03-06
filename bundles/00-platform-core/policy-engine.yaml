@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy-service
+  namespace: nexocloud-system
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: policy-service
+  template:
+    metadata:
+      labels:
+        app: policy-service
+    spec:
+      containers:
+        - name: policy-service
+          image: ghcr.io/abiolaogu/policy-engine:dev
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: UCP_PORT
+              value: "9812"
+          ports:
+            - containerPort: 9812
+              name: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: policy-service
+  namespace: nexocloud-system
+spec:
+  selector:
+    app: policy-service
+  ports:
+    - name: http
+      port: 9812
+      targetPort: http

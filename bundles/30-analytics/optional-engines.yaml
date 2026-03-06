@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pinot-optional
+  namespace: nexocloud-analytics
+  annotations:
+    nexocloud.io/optional: "true"
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: pinot-optional}
+  template:
+    metadata:
+      labels: {app: pinot-optional}
+    spec:
+      containers:
+        - name: pinot
+          image: apachepinot/pinot:1.2.0
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: druid-optional
+  namespace: nexocloud-analytics
+  annotations:
+    nexocloud.io/optional: "true"
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: druid-optional}
+  template:
+    metadata:
+      labels: {app: druid-optional}
+    spec:
+      containers:
+        - name: druid
+          image: apache/druid:30.0.1
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: questdb-optional
+  namespace: nexocloud-analytics
+  annotations:
+    nexocloud.io/optional: "true"
+spec:
+  replicas: 0
+  selector:
+    matchLabels: {app: questdb-optional}
+  template:
+    metadata:
+      labels: {app: questdb-optional}
+    spec:
+      containers:
+        - name: questdb
+          image: questdb/questdb:8.2.2
