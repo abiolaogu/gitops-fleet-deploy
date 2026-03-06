@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: nexocloud-analytics
+  labels:
+    nexocloud.io/bundle: 30-analytics
+    pod-security.kubernetes.io/enforce: baseline

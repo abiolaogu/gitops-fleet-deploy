@@ -1,0 +1,32 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: victoria-metrics-k8s-stack
+  namespace: kube-system
+spec:
+  chart: victoria-metrics-k8s-stack
+  repo: https://victoriametrics.github.io/helm-charts/
+  version: 0.44.3
+  targetNamespace: nexocloud-observability
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: grafana
+  namespace: kube-system
+spec:
+  chart: grafana
+  repo: https://grafana.github.io/helm-charts
+  version: 8.6.4
+  targetNamespace: nexocloud-observability
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: jaeger
+  namespace: kube-system
+spec:
+  chart: jaeger
+  repo: https://jaegertracing.github.io/helm-charts
+  version: 3.3.0
+  targetNamespace: nexocloud-observability

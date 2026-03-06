@@ -1,0 +1,20 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: authentik
+  namespace: kube-system
+spec:
+  chart: authentik
+  repo: https://charts.goauthentik.io
+  version: 2026.1.0
+  targetNamespace: nexocloud-system
+  valuesContent: |
+    authentik:
+      secret_key: "${AUTHENTIK_SECRET_KEY}"
+    server:
+      replicas: 2
+      ingress:
+        enabled: true
+        ingressClassName: nginx
+        hosts:
+          - auth.nexocloud.local
