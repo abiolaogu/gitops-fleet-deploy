@@ -25,7 +25,7 @@ Primary architecture docs:
 ## APIs / Contracts
 
 - Fleet bundle contracts and Kustomize overlays are the primary deployment interfaces.
-- ArgoCD-compatible folder layout for portability.
+- Rancher Fleet-native folder layout.
 
 ## Local Dev
 
