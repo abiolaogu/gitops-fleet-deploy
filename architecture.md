@@ -23,7 +23,7 @@ Deployment precedence:
 
 ## Bundle Mapping
 
-- `00-platform-core` (`nexocloud-system`): Authentik, Kong, Hasura, policy service.
+- `00-platform-core` (`nexocloud-system`): NVUTO Auth (external issuer), Kong, Hasura, policy service.
 - `10-data-plane` (`nexocloud-data`): YugabyteDB/TiDB, ScyllaDB, MongoDB operators.
 - `20-streaming` (`nexocloud-stream`): NATS JetStream platform replacing Redpanda ecosystem.
 - `30-analytics` (`nexocloud-analytics`): ClickHouse with optional Pinot/Druid/QuestDB overlays.

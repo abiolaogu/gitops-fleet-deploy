@@ -9,7 +9,6 @@ for f in \
   infra/external-secrets/helmrelease.yaml \
   bundles/00-platform-core/kustomization.yaml \
   bundles/00-platform-core/networkpolicy.yaml \
-  bundles/00-platform-core/authentik.yaml \
   bundles/00-platform-core/kong.yaml \
   bundles/00-platform-core/hasura.yaml \
   bundles/00-platform-core/policy-engine.yaml \
@@ -52,4 +51,5 @@ for f in \
   apps/security-platform/deployment.yaml; do
   test -f "$f"
 done
+python3 tests/test_nvuto_issuer.py
 echo "GitOps smoke tests passed"

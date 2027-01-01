@@ -7,7 +7,6 @@ type: Opaque
 stringData:
   HASURA_GRAPHQL_ADMIN_SECRET: "changeme-system-admin"
   HASURA_GRAPHQL_DATABASE_URL: "postgres://yugabyte@yugabytedb.nexocloud-data.svc.cluster.local:5433/yugabyte?sslmode=disable"
-  HASURA_GRAPHQL_JWT_SECRET: '{"type":"RS256","jwk_url":"https://auth.nexocloud.local/application/o/ugcp/jwks/"}'
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -38,6 +37,12 @@ spec:
             - secretRef:
                 name: hasura-runtime
           env:
+            - name: HASURA_GRAPHQL_JWT_SECRET
+              valueFrom:
+                configMapKeyRef:
+                  name: nvuto-auth-hasura
+                  key: jwt.json
+                  optional: false
             - name: HASURA_GRAPHQL_ENABLE_CONSOLE
               value: "false"
             - name: HASURA_GRAPHQL_DEV_MODE
